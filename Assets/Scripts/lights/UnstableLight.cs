@@ -10,6 +10,7 @@ public class UnstableLight : MonoBehaviour
 
     private Light lightSource;
     private float originalIntensity;
+    private bool originallyEnabled;
 
     private Material fixtureMaterial;
     private Color originalEmission;
@@ -31,6 +32,7 @@ public class UnstableLight : MonoBehaviour
     {
         lightSource = GetComponent<Light>();
         originalIntensity = lightSource.intensity;
+        originallyEnabled = lightSource.enabled;
 
         if (fixtureRenderer == null && transform.parent != null)
         {
@@ -174,6 +176,9 @@ public class UnstableLight : MonoBehaviour
         {
             lightSource.intensity =
                 originalIntensity * ratio;
+
+            // Fully off lights are disabled: a light at intensity 0 still costs as much to render
+            lightSource.enabled = originallyEnabled && ratio > 0.001f;
         }
 
         if (fixtureMaterial != null)

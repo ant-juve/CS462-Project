@@ -37,6 +37,10 @@ public class FacilityBlackout : MonoBehaviour
     private readonly List<float> originalIntensities =
         new List<float>();
 
+    // Whether each light was switched on to begin with (lights are disabled while "off")
+    private readonly List<bool> originalEnabled =
+        new List<bool>();
+
     private readonly List<EmissionEntry> emissiveMaterials =
         new List<EmissionEntry>();
 
@@ -46,7 +50,7 @@ public class FacilityBlackout : MonoBehaviour
     // MiniMap objects will not be affected.
     private int miniMapLayer;
 
-    private enum PowerPhase
+    public enum PowerPhase
     {
         Stable,
         Unstable,
@@ -56,14 +60,37 @@ public class FacilityBlackout : MonoBehaviour
 
     private PowerPhase currentPhase = PowerPhase.Stable;
 
+    // Lets other systems (emergency lighting, tremors) follow the power cycle.
+    public PowerPhase Phase => currentPhase;
+    public int CompletedBlackouts { get; private set; }
+    public static event System.Action<PowerPhase> PhaseChanged;
+
+    // Anything under a BlackoutExempt component runs its own lighting and is left alone here.
+    static bool IsExempt(Component c)
+    {
+        return c.GetComponentInParent<BlackoutExempt>(true) != null;
+    }
+
     private class EmissionEntry
     {
         public Renderer renderer;
         public int materialIndex;
         public Color originalEmission;
+        public Material onMaterial;   // the renderer's own material
+        public Material offMaterial;  // shared copy of it with the glow turned off
         public bool isOn = true;
+        public bool appliedOn = true; // what the renderer is currently showing
         public float nextChange;
     }
+
+    // Glowing panels are switched off by swapping in a shared "off" copy of their material rather
+    // than a per-renderer MaterialPropertyBlock. Property blocks knock every renderer out of the
+    // GPU Resident Drawer / SRP Batcher, which nearly tripled draw calls during a blackout; a shared
+    // material keeps them batched together.
+    private readonly Dictionary<Material, Material> offMaterials =
+        new Dictionary<Material, Material>();
+    private readonly List<Material> materialScratch = new List<Material>();
+    private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
 
     private class LightState
     {
@@ -82,7 +109,18 @@ public class FacilityBlackout : MonoBehaviour
         // Start with everything on.
         SetPhase(PowerPhase.Stable, 0f);
 
+        initialized = true;
         StartCoroutine(PowerCycle());
+    }
+
+    // OnDisable stops the cycle, so restart it when re-enabled. Without this, if Start ran before
+    // MeltdownWarning disabled this component, the power cycle never came back after the warning.
+    private bool initialized;
+
+    void OnEnable()
+    {
+        if (initialized)
+            StartCoroutine(PowerCycle());
     }
 
     // Check whether an object belongs to the MiniMap layer.
@@ -111,6 +149,9 @@ public class FacilityBlackout : MonoBehaviour
             if (IsMiniMapObject(light.gameObject))
                 continue;
 
+            if (IsExempt(light))
+                continue;
+
             validUnstableLights.Add(light);
         }
 
@@ -128,8 +169,12 @@ public class FacilityBlackout : MonoBehaviour
             if (light.GetComponent<UnstableLight>() != null)
                 continue;
 
+            if (IsExempt(light))
+                continue;
+
             otherLights.Add(light);
             originalIntensities.Add(light.intensity);
+            originalEnabled.Add(light.enabled);
             otherLightStates.Add(new LightState());
         }
     }
@@ -161,6 +206,9 @@ public class FacilityBlackout : MonoBehaviour
             if (controlledRenderers.Contains(renderer))
                 continue;
 
+            if (IsExempt(renderer))
+                continue;
+
             Material[] materials = renderer.sharedMaterials;
 
             for (int i = 0; i < materials.Length; i++)
@@ -174,12 +222,23 @@ public class FacilityBlackout : MonoBehaviour
                 if (!material.IsKeywordEnabled("_EMISSION"))
                     continue;
 
+                Material off;
+                if (!offMaterials.TryGetValue(material, out off))
+                {
+                    off = new Material(material);
+                    off.name = material.name + " (Power Off)";
+                    off.SetColor(EmissionColorId, Color.black);
+                    offMaterials.Add(material, off);
+                }
+
                 emissiveMaterials.Add(new EmissionEntry
                 {
                     renderer = renderer,
                     materialIndex = i,
                     originalEmission =
-                        material.GetColor("_EmissionColor")
+                        material.GetColor("_EmissionColor"),
+                    onMaterial = material,
+                    offMaterial = off
                 });
             }
         }
@@ -218,6 +277,7 @@ public class FacilityBlackout : MonoBehaviour
 
             // PHASE 3: Complete facility blackout.
             SetPhase(PowerPhase.Blackout, 1f);
+            CompletedBlackouts++;
 
             float blackoutTime = Random.Range(
                 minBlackoutDuration,
@@ -250,7 +310,10 @@ public class FacilityBlackout : MonoBehaviour
 
     void SetPhase(PowerPhase phase, float progress)
     {
+        bool changed = phase != currentPhase;
         currentPhase = phase;
+        if (changed && PhaseChanged != null)
+            PhaseChanged(phase);
 
         // Control individual ceiling lights.
         foreach (UnstableLight light in unstableLights)
@@ -305,40 +368,37 @@ public class FacilityBlackout : MonoBehaviour
 
             UpdateState(state, phase, progress);
 
-            light.intensity = state.isOn
-                ? originalIntensities[i]
-                : 0f;
+            light.intensity = originalIntensities[i];
+
+            // Switched-off lights are disabled, not just dimmed: a light at intensity 0 still
+            // costs as much to render as a lit one
+            light.enabled = originalEnabled[i] && state.isOn;
         }
     }
 
     void UpdateEmissiveMaterials(PowerPhase phase, float progress)
     {
-        foreach (EmissionEntry entry in emissiveMaterials)
+        for (int i = 0; i < emissiveMaterials.Count; i++)
         {
+            EmissionEntry entry = emissiveMaterials[i];
+
             if (entry.renderer == null)
                 continue;
 
             UpdateEmissionState(entry, phase, progress);
 
-            MaterialPropertyBlock block =
-                new MaterialPropertyBlock();
+            // Only touch renderers whose on/off state actually changed this frame
+            if (entry.isOn == entry.appliedOn)
+                continue;
 
-            entry.renderer.GetPropertyBlock(
-                block,
-                entry.materialIndex
-            );
+            entry.appliedOn = entry.isOn;
 
-            block.SetColor(
-                "_EmissionColor",
-                entry.isOn
-                    ? entry.originalEmission
-                    : Color.black
-            );
-
-            entry.renderer.SetPropertyBlock(
-                block,
-                entry.materialIndex
-            );
+            entry.renderer.GetSharedMaterials(materialScratch);
+            if (entry.materialIndex < materialScratch.Count)
+            {
+                materialScratch[entry.materialIndex] = entry.isOn ? entry.onMaterial : entry.offMaterial;
+                entry.renderer.SetSharedMaterials(materialScratch);
+            }
         }
     }
 
@@ -434,5 +494,26 @@ public class FacilityBlackout : MonoBehaviour
         {
             SetPhase(PowerPhase.Stable, 0f);
         }
+    }
+
+    void OnDestroy()
+    {
+        // Put every renderer back on its own material, then free the "off" copies
+        foreach (EmissionEntry entry in emissiveMaterials)
+        {
+            if (entry.renderer == null || entry.appliedOn)
+                continue;
+            entry.renderer.GetSharedMaterials(materialScratch);
+            if (entry.materialIndex < materialScratch.Count)
+            {
+                materialScratch[entry.materialIndex] = entry.onMaterial;
+                entry.renderer.SetSharedMaterials(materialScratch);
+            }
+        }
+
+        foreach (Material off in offMaterials.Values)
+            if (off != null)
+                Destroy(off);
+        offMaterials.Clear();
     }
 }
