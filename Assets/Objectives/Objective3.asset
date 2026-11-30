@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Objective3
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveData
   objectiveHeader: CURRENT OBJECTIVE
-  objectiveTitle: 
-  objectiveDescription: 
+  objectiveTitle: objective3
+  objectiveDescription: description
   headerColor: {r: 0.9098039, g: 0.7137255, b: 0.35686275, a: 1}
-  titleColor: {r: 1, g: 1, b: 1, a: 1}
+  titleColor: {r: 0.36862746, g: 0.73333335, b: 0.9607843, a: 1}
   descriptionColor: {r: 1, g: 1, b: 1, a: 1}
   showHeader: 1
   showDescription: 1
