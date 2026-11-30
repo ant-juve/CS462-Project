@@ -140,6 +140,7 @@ GameObject:
   - component: {fileID: 463588}
   - component: {fileID: 3363588}
   - component: {fileID: 2363588}
+  - component: {fileID: 6463588}
   m_Layer: 0
   m_Name: Wall_Console_01_Half
   m_TagString: Untagged
@@ -230,6 +231,7 @@ GameObject:
   - component: {fileID: 463590}
   - component: {fileID: 3363590}
   - component: {fileID: 2363590}
+  - component: {fileID: 6463590}
   m_Layer: 0
   m_Name: Screen_A
   m_TagString: Untagged
@@ -571,3 +573,47 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!64 &6463588
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163588}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: d0d184ef6576c4becb95afbeab7f6ca0, type: 3}
+--- !u!64 &6463590
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163590}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300002, guid: d0d184ef6576c4becb95afbeab7f6ca0, type: 3}

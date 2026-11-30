@@ -17,11 +17,19 @@ public class MinimapFogOfWar : MonoBehaviour
 
     private int currentMap = -1;
 
+    // CPU copy of each fog texture, so revealing never reads back from the GPU texture
+    private Color32[][] fogPixels;
+
+    // Last reveal centre per map: standing still reveals nothing new, so skip the work
+    private Vector2Int[] lastCenter;
+
     void Start()
     {
         int mapCount = minimapManager.mapLocations.Length;
 
         fogTextures = new Texture2D[mapCount];
+        fogPixels = new Color32[mapCount][];
+        lastCenter = new Vector2Int[mapCount];
 
         // Create a separate black texture for every map
         for (int map = 0; map < mapCount; map++)
@@ -44,6 +52,8 @@ public class MinimapFogOfWar : MonoBehaviour
             texture.Apply();
 
             fogTextures[map] = texture;
+            fogPixels[map] = texture.GetPixels32();
+            lastCenter[map] = new Vector2Int(int.MinValue, int.MinValue);
         }
 
         fogImage.color = Color.white;
@@ -92,6 +102,15 @@ public class MinimapFogOfWar : MonoBehaviour
             screenPosition.y * textureSize
         );
 
+        // Same spot as last time: nothing new to reveal
+        Vector2Int center = new Vector2Int(centerX, centerY);
+        if (center == lastCenter[currentMap])
+            return;
+        lastCenter[currentMap] = center;
+
+        Color32[] pixels = fogPixels[currentMap];
+        bool changed = false;
+
         // Convert world units to texture pixels
         float pixelsPerUnit =
             textureSize / (minimapCamera.orthographicSize * 2f);
@@ -114,16 +133,22 @@ public class MinimapFogOfWar : MonoBehaviour
                 if (pixelX >= 0 && pixelX < textureSize &&
                     pixelY >= 0 && pixelY < textureSize)
                 {
-                    fogTexture.SetPixel(
-                        pixelX,
-                        pixelY,
-                        Color.clear
-                    );
+                    int index = pixelY * textureSize + pixelX;
+                    if (pixels[index].a != 0)
+                    {
+                        pixels[index] = new Color32(0, 0, 0, 0);
+                        changed = true;
+                    }
                 }
             }
         }
 
-        fogTexture.Apply();
+        // Only upload to the GPU when something was actually revealed
+        if (changed)
+        {
+            fogTexture.SetPixels32(pixels);
+            fogTexture.Apply(false);
+        }
     }
 
     void OnDestroy()

@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 // Set Enabled to false (or delete this file) once real items are in the map.
 public static class PickupTestSpawner
 {
-    public static bool Enabled = true;
+    public static bool Enabled = false;
 
     // One more than the hotbar holds, so "Hotbar full" can be tested too
     private static readonly (string name, Color color)[] TestItems =

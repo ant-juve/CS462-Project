@@ -9,7 +9,8 @@ using UnityEngine.SceneManagement;
 // Set Enabled to false (or delete this file) once real spills are in the map.
 public static class RadiationTestSpawner
 {
-    public static bool Enabled = true;
+    // Off: the spawn room now has a real spill and anti-rad shot (Decor_SpawnRoom)
+    public static bool Enabled = false;
 
     private const float DistanceAhead = 7f;   // starts you at the faint far end of its reach
     private const float PuddleRadius = 1.2f;
