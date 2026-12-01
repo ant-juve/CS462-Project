@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Objective2
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveData
   objectiveHeader: CURRENT OBJECTIVE
-  objectiveTitle: Objective2
-  objectiveDescription: description
+  objectiveTitle: Unlock the main facility
+  objectiveDescription: Use the security code to unlock the door leading into the
+    main facility
   headerColor: {r: 0.9098039, g: 0.7137255, b: 0.35686275, a: 1}
   titleColor: {r: 0.36862746, g: 0.73333335, b: 0.9607843, a: 1}
   descriptionColor: {r: 1, g: 1, b: 1, a: 1}

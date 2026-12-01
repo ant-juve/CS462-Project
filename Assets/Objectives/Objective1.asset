@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Objective1
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveData
   objectiveHeader: CURRENT OBJECTIVE
-  objectiveTitle: Objective 1
-  objectiveDescription: 'Objective description
+  objectiveTitle: Find the access code
+  objectiveDescription: 'Search the nearby rooms for the security code required to
+    access the main facility.
 
 '
   headerColor: {r: 0.9098039, g: 0.7137255, b: 0.35686275, a: 1}

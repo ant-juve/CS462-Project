@@ -106,4 +106,20 @@ public class ObjectiveManager : MonoBehaviour
 
         DisplayObjective();
     }
+    public void CompleteThroughObjective(ObjectiveData objective)
+    {
+        if (!objectivesStarted || objective == null)
+            return;
+
+        for (int i = currentObjectiveIndex; i < objectives.Length; i++)
+        {
+            if (objectives[i] == objective)
+            {
+                currentObjectiveIndex = i + 1;
+
+                DisplayObjective();
+                return;
+            }
+        }
+    }
 }
