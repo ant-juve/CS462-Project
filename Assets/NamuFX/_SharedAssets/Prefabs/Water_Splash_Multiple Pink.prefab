@@ -1,0 +1,211 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3961204959731283937
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2586947100091486788, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: m_Name
+      value: Water_Splash_Multiple Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 3369325611242955269, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.minColor.b
+      value: 0.9607843
+      objectReference: {fileID: 0}
+    - target: {fileID: 3369325611242955269, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.minColor.g
+      value: 0.5411765
+      objectReference: {fileID: 0}
+    - target: {fileID: 3369325611242955269, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.minColor.r
+      value: 0.88916004
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761897440272676332, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 28.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761897440272676332, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -9.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761897440272676332, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -28.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761897440272676332, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761897440272676332, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761897440272676332, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761897440272676332, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761897440272676332, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761897440272676332, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761897440272676332, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5933752344067282561, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.18431371
+      objectReference: {fileID: 0}
+    - target: {fileID: 5933752344067282561, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.8080017
+      objectReference: {fileID: 0}
+    - target: {fileID: 7229297626184252044, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key1.b
+      value: 0.9529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 7229297626184252044, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key1.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7229297626184252044, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key1.r
+      value: 0.94108576
+      objectReference: {fileID: 0}
+    - target: {fileID: 7229297626184252044, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key2.b
+      value: 0.690566
+      objectReference: {fileID: 0}
+    - target: {fileID: 7229297626184252044, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key2.g
+      value: 0.13941614
+      objectReference: {fileID: 0}
+    - target: {fileID: 7229297626184252044, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key2.r
+      value: 0.6595459
+      objectReference: {fileID: 0}
+    - target: {fileID: 7612526428215177349, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.48627448
+      objectReference: {fileID: 0}
+    - target: {fileID: 7612526428215177349, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.9802344
+      objectReference: {fileID: 0}
+    - target: {fileID: 7612526428215177349, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.minColor.g
+      value: 0.18431371
+      objectReference: {fileID: 0}
+    - target: {fileID: 7612526428215177349, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.minColor.r
+      value: 0.9017887
+      objectReference: {fileID: 0}
+    - target: {fileID: 8566467169595368490, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: looping
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8566467169595368490, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxGradient.atime1
+      value: 22128
+      objectReference: {fileID: 0}
+    - target: {fileID: 8566467169595368490, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxGradient.ctime1
+      value: 19352
+      objectReference: {fileID: 0}
+    - target: {fileID: 8566467169595368490, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxGradient.key0.b
+      value: 0.9547169
+      objectReference: {fileID: 0}
+    - target: {fileID: 8566467169595368490, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxGradient.key0.g
+      value: 0.53860444
+      objectReference: {fileID: 0}
+    - target: {fileID: 8566467169595368490, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxGradient.key0.r
+      value: 0.93125343
+      objectReference: {fileID: 0}
+    - target: {fileID: 8566467169595368490, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxGradient.key1.b
+      value: 0.7966181
+      objectReference: {fileID: 0}
+    - target: {fileID: 8566467169595368490, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxGradient.key1.g
+      value: 0.39137763
+      objectReference: {fileID: 0}
+    - target: {fileID: 8566467169595368490, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: InitialModule.startColor.maxGradient.key1.r
+      value: 0.82641506
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.b
+      value: 0.9547169
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.g
+      value: 0.73315054
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.r
+      value: 0.9254841
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key1.g
+      value: 0.28627455
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key1.r
+      value: 0.9421672
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key2.b
+      value: 0.3660378
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key2.g
+      value: 0.06837307
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key2.r
+      value: 0.33842355
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.minGradient.key0.b
+      value: 0.90588236
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.minGradient.key0.g
+      value: 0.31372547
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.minGradient.key0.r
+      value: 0.84152067
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.minGradient.key1.b
+      value: 0.39607844
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.minGradient.key1.g
+      value: 0.078431375
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603489021393189653, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+      propertyPath: ColorModule.gradient.minGradient.key1.r
+      value: 0.39489323
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
