@@ -1,10 +1,13 @@
 using UnityEngine;
-
+using System.Collections;
+using Core.Gameplay.Objectives;
 public class PurifierSecure : MonoBehaviour
 {
     [SerializeField] private ValveControl[] valves = new ValveControl[4];
     [SerializeField] private ParticleSystem geyser;
-
+    [SerializeField] private Transform puddle;
+    [SerializeField] private float drainSeconds = 3f;
+    [SerializeField] private ObjectiveManager objectiveManager;
    
     // Update is called once per frame
     void Update()
@@ -19,6 +22,35 @@ public class PurifierSecure : MonoBehaviour
         }
 
         geyser.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        objectiveManager.AddProgress("Purification Leak Stopped", 1);
+       
+
+        if (puddle != null)
+            StartCoroutine(DrainPuddle());
+
         enabled = false;
     }
+
+
+
+private IEnumerator DrainPuddle()
+{
+    Vector3 startScale = puddle.localScale;
+    float elapsed = 0f;
+
+    while (elapsed < drainSeconds)
+    {
+        float remaining = 1f - elapsed / drainSeconds;
+        puddle.localScale = new Vector3(
+            startScale.x * remaining,
+            startScale.y,
+            startScale.z * remaining
+        );
+
+        yield return null;
+        elapsed += Time.deltaTime;
+    }
+
+    puddle.gameObject.SetActive(false);
+}
 }
