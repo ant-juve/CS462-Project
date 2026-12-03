@@ -571265,7 +571265,8 @@ MonoBehaviour:
   geyser: {fileID: 1471703297}
   puddle: {fileID: 376928823}
   drainSeconds: 10
-  objectiveManager: {fileID: 0}
+  objectiveManager: {fileID: 2108264517}
+  purifierObjective: {fileID: 11400000, guid: 3627177178c554378a672342cd1fd914, type: 2}
 --- !u!4 &2115434525 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400002, guid: 5cc345f83c1c34ef0940b7b0d21cdba2, type: 3}
