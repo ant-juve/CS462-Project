@@ -1,5 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
+// What a robot can see. The player is seen when they're within range, inside the field of view, and
+// nothing blocks the line from the robot's eye to their chest. Doorways with a DoorController block
+// sight even while the door is open: the robot has to come through (or the player step into the
+// doorway) before it can see them. Otherwise doors that slide open as a robot walks past would let it
+// spot the player on the far side.
 public class PlayerDetection : MonoBehaviour
 {
     [SerializeField] Transform player;
@@ -12,6 +18,10 @@ public class PlayerDetection : MonoBehaviour
     public bool CanSeePlayer { get; private set; }
     float nextCheck;
     readonly RaycastHit[] obstructionHits = new RaycastHit[8];
+
+    // The space each door's panels fill when closed, shared by all robots in the scene
+    static List<Bounds> doorways;
+    static int doorwaysScene = -1;
 
     // Update is called once per frame
     void Update()
@@ -46,7 +56,7 @@ public class PlayerDetection : MonoBehaviour
         // 3. Line of sight
         else
         {
-            canSee = !IsObstructed(eye, toPlayer.normalized, dist);
+            canSee = !IsObstructed(eye, toPlayer.normalized, dist) && !ThroughDoorway(eye, target);
             debugColor = canSee ? Color.green : Color.red;
         }
 
@@ -65,6 +75,61 @@ public class PlayerDetection : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    // True if the line from eye to target crosses a doorway, unless either end is in the doorway itself
+    bool ThroughDoorway(Vector3 eye, Vector3 target)
+    {
+        if (doorways == null || doorwaysScene != gameObject.scene.handle)
+        {
+            doorways = FindDoorways();
+            doorwaysScene = gameObject.scene.handle;
+        }
+
+        Vector3 toTarget = target - eye;
+        float dist = toTarget.magnitude;
+        Ray ray = new Ray(eye, toTarget / dist);
+        foreach (Bounds doorway in doorways)
+        {
+            if (doorway.Contains(eye) || doorway.Contains(target))
+                continue;
+            if (doorway.IntersectRay(ray, out float hitDistance) && hitDistance < dist)
+                return true;
+        }
+        return false;
+    }
+
+    // Read once, from where the door panels sit when the scene starts (closed)
+    static List<Bounds> FindDoorways()
+    {
+        var found = new List<Bounds>();
+        foreach (DoorController door in FindObjectsByType<DoorController>(FindObjectsSortMode.None))
+        {
+            Transform[] panels = door.doorType == DoorController.DoorType.Double
+                ? new[] { door.leftDoor, door.rightDoor }
+                : new[] { door.singleDoor };
+
+            bool any = false;
+            Bounds bounds = default;
+            foreach (Transform panel in panels)
+            {
+                if (panel == null)
+                    continue;
+                foreach (Collider c in panel.GetComponentsInChildren<Collider>())
+                {
+                    if (c.isTrigger)
+                        continue;
+                    if (!any) { bounds = c.bounds; any = true; }
+                    else bounds.Encapsulate(c.bounds);
+                }
+            }
+            if (any)
+            {
+                bounds.Expand(0.1f);
+                found.Add(bounds);
+            }
+        }
+        return found;
     }
 
     void OnDrawGizmosSelected()

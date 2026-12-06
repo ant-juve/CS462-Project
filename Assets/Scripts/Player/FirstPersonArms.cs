@@ -185,6 +185,17 @@ public class FirstPersonArms : MonoBehaviour
     public float coughStiffness = 140f;
     public float coughDamping = 11f;
 
+    [Header("Radiation sickness")]
+    [Tooltip("How far the hands shake at full sickness, in meters")]
+    public float tremorAmount = 0.006f;
+    [Tooltip("How fast the hands shake")]
+    public float tremorSpeed = 9f;
+    [Tooltip("How far the head sways side to side at full sickness, in degrees")]
+    public float dizzySway = 2.5f;
+
+    // 0 to 1, set each frame by RadiationSickness: shaking hands and a swaying head
+    [System.NonSerialized] public float Sickness;
+
     [Header("Inject")]
     [Tooltip("Where the left wrist goes when holding the forearm out for a shot, relative to the camera (right, up, forward), in meters")]
     public Vector3 injectWrist = new Vector3(-0.04f, -0.22f, 0.36f);
@@ -622,6 +633,7 @@ public class FirstPersonArms : MonoBehaviour
 
         transform.localPosition = restPosition + offset;
         transform.localRotation = restRotation * Quaternion.Euler(-swayPosition.y * 100f, swayPosition.x * 100f, 0f);
+        Tremor();
 
         leftModel.localPosition = modelOffset;
         leftModel.localRotation = Quaternion.Euler(modelRotation);
@@ -924,6 +936,24 @@ public class FirstPersonArms : MonoBehaviour
     static float Ease(float t)
     {
         return Mathf.SmoothStep(0f, 1f, t);
+    }
+
+    // ---------- Radiation sickness ----------
+
+    // Shaky hands: small jittery noise on the whole arms rig (and whatever's held), plus a little
+    // twitch in its angle
+    void Tremor()
+    {
+        if (Sickness <= 0f)
+            return;
+
+        float t = Time.time * tremorSpeed;
+        Vector3 shake = new Vector3(
+            Mathf.PerlinNoise(t, 0.31f) - 0.5f,
+            Mathf.PerlinNoise(1.73f, t) - 0.5f,
+            Mathf.PerlinNoise(t * 0.7f, 5.1f) - 0.5f) * (2f * tremorAmount * Sickness);
+        transform.localPosition += shake;
+        transform.localRotation *= Quaternion.Euler(shake.y * 300f, shake.x * 300f, shake.z * 200f);
     }
 
     // ---------- Cough ----------
@@ -1314,6 +1344,14 @@ public class FirstPersonArms : MonoBehaviour
         bob += new Vector3(0f, -coughDrop, coughDrop * 0.5f) * coughJolt;
         nod += coughJolt * coughNod;
         roll += coughJolt * coughRoll * coughNod * 0.2f;
+
+        // Radiation sickness: a slow, uneven sway, like the room won't hold still
+        if (Sickness > 0f)
+        {
+            float t = Time.time;
+            roll += (Mathf.Sin(t * 0.7f) + 0.5f * Mathf.Sin(t * 1.9f + 1.3f)) * dizzySway * 0.67f * Sickness;
+            nod += Mathf.Sin(t * 0.45f + 2f) * dizzySway * 0.4f * Sickness;
+        }
 
         Vector3 lookDown = hasBody ? new Vector3(0f, 0f, fullBody.LookDownShift) : Vector3.zero;
         cameraRoot.localPosition = cameraRootRest + bend * bendAmount + bob + leanShift + lookDown;

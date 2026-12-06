@@ -2,7 +2,7 @@ using StarterAssets;
 using UnityEngine;
 
 // Connects the Starter Assets first-person controller to the rest of the game:
-// the pause menu, the sensitivity setting, the hotbar, the EPD and the health bar.
+// the pause menu, the sensitivity setting, the hotbar, the EPD, the health bar (and red screen as health drops) and radiation sickness.
 // Goes on the PlayerCapsule alongside FirstPersonController.
 [RequireComponent(typeof(FirstPersonController))]
 public class FirstPersonPlayer : MonoBehaviour
@@ -42,6 +42,10 @@ public class FirstPersonPlayer : MonoBehaviour
             gameObject.AddComponent<PlayerHealth>();
         if (GetComponent<HealthBar>() == null)
             gameObject.AddComponent<HealthBar>();
+        if (GetComponent<DamageScreen>() == null)
+            gameObject.AddComponent<DamageScreen>();
+        if (GetComponent<RadiationReminder>() == null)
+            gameObject.AddComponent<RadiationReminder>();
         if (GetComponentInChildren<GeigerCounter>() == null)
         {
             // Own child object so its AudioSource isn't shared with the footsteps
@@ -55,6 +59,8 @@ public class FirstPersonPlayer : MonoBehaviour
             cough.transform.SetParent(transform, false);
             cough.AddComponent<PlayerCough>();
         }
+        if (GetComponent<RadiationSickness>() == null)
+            gameObject.AddComponent<RadiationSickness>(); // after the cough, which it reads
     }
 
     void ApplySize()

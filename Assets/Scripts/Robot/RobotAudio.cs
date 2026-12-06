@@ -97,9 +97,9 @@ public class RobotAudio : MonoBehaviour
         alertSource.pitch = alertPitch;
         alertSource.mute = PauseMenuController.IsPaused;
 
-        // Alert only on the edge into Pursue, with a cooldown in case detection flickers
+        // Alert only on the edge into Pursue (from patrolling or investigating), with a cooldown in case detection flickers
         RobotController.State state = robot.CurrentState;
-        if (state == RobotController.State.Pursue && lastState == RobotController.State.Patrol
+        if (state == RobotController.State.Pursue && lastState != RobotController.State.Pursue
             && Time.time >= nextAlertTime)
         {
             alertSource.PlayOneShot(AlertClip(), alertVolume);
