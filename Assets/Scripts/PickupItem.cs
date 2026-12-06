@@ -42,6 +42,9 @@ public class PickupItem : MonoBehaviour
     // Center of the item's visible bounds, in world space
     public Vector3 WorldCenter => transform.TransformPoint(localBoundsCenter);
 
+    // True from the moment the hand reaches for it until it's dropped again (held, stowed or in use)
+    public bool IsHeld => captured;
+
     // Called when the hand starts reaching for this item: stop physics and detach it from the level
     public void BeginGrab()
     {
